@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rider Técnico — Notas y Acordes</title>
+  <meta name="description" content="Rider técnico del festival Notas y Acordes — sistema FOH, monitores, backline, micrófonos e input list.">
+  <meta property="og:title" content="Rider Técnico — Notas y Acordes">
+  <meta property="og:description" content="Especificaciones técnicas de sonido, backline y luces del festival Notas y Acordes. 30 de enero de 2027 en Sabaneta.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://festivalnotasyacordes.vercel.app/rider.html">
+  <meta property="og:image" content="https://festivalnotasyacordes.vercel.app/og-image.png">
+  <meta property="og:locale" content="es_CO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rider Técnico — Notas y Acordes">
+  <meta name="twitter:description" content="Rider técnico de Notas y Acordes. Sonido, backline, micrófonos y luces.">
+  <meta name="twitter:image" content="https://festivalnotasyacordes.vercel.app/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .rider-grid { display:grid; gap:1.5rem; margin:1.5rem 0; }
+    .rider-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:1.5rem; transition:border-color .3s, box-shadow .3s; }
+    .rider-card:hover { border-color:var(--neon-cyan); box-shadow:0 0 20px rgba(0,229,255,.1); }
+    .rider-card h3 { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; color:var(--neon-cyan); margin-bottom:1rem; display:flex; align-items:center; gap:.5rem; }
+    .rider-table { width:100%; border-collapse:collapse; font-size:.85rem; }
+    .rider-table th { text-align:left; color:var(--neon-green); font-family:'Bebas Neue',sans-serif; font-size:1rem; padding:.6rem .5rem; border-bottom:1px solid rgba(57,255,20,.3); letter-spacing:.5px; }
+    .rider-table td { padding:.5rem; border-bottom:1px solid var(--card-border); color:var(--text); vertical-align:top; }
+    .rider-table tr:last-child td { border-bottom:none; }
+    .rider-table .ch-num { color:var(--neon-green); font-family:'Bebas Neue',sans-serif; font-size:1.1rem; text-align:center; width:2rem; }
+    .rider-table .ref { color:var(--neon-orange); font-weight:600; }
+    .rider-table .detail { color:var(--text-muted); font-size:.8rem; }
+    .rider-badge { display:inline-flex; align-items:center; gap:.3rem; padding:.25rem .6rem; border-radius:8px; font-size:.75rem; font-weight:600; }
+    .badge-green { background:rgba(57,255,20,.1); color:var(--neon-green); border:1px solid rgba(57,255,20,.2); }
+    .badge-cyan { background:rgba(0,229,255,.1); color:var(--neon-cyan); border:1px solid rgba(0,229,255,.2); }
+    .badge-orange { background:rgba(255,107,26,.1); color:var(--neon-orange); border:1px solid rgba(255,107,26,.2); }
+    .badge-pink { background:rgba(255,45,123,.1); color:var(--neon-pink); border:1px solid rgba(255,45,123,.2); }
+    .backline-item { display:flex; gap:1rem; align-items:flex-start; padding:.8rem 0; border-bottom:1px solid var(--card-border); }
+    .backline-item:last-child { border-bottom:none; }
+    .backline-icon { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .backline-name { color:var(--text); font-weight:600; margin-bottom:.2rem; }
+    .backline-detail { color:var(--text-muted); font-size:.8rem; line-height:1.4; }
+    .note-box { background:rgba(255,107,26,.05); border:1px solid rgba(255,107,26,.2); border-radius:12px; padding:1rem 1.2rem; margin-top:1rem; display:flex; gap:.8rem; align-items:flex-start; }
+    .note-box svg { flex-shrink:0; margin-top:.1rem; }
+    .note-box p { color:var(--text-muted); font-size:.85rem; margin:0; }
+    .note-box strong { color:var(--neon-orange); }
+    .mix-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px,1fr)); gap:.8rem; }
+    .mix-card { background:rgba(0,229,255,.05); border:1px solid rgba(0,229,255,.15); border-radius:10px; padding:.8rem; text-align:center; transition:all .3s; }
+    .mix-card:hover { border-color:var(--neon-cyan); box-shadow:0 0 12px rgba(0,229,255,.15); }
+    .mix-num { font-family:'Bebas Neue',sans-serif; font-size:1.3rem; color:var(--neon-cyan); }
+    .mix-label { font-size:.75rem; color:var(--text-muted); margin:.3rem 0; }
+    .mix-type { font-size:.7rem; color:var(--neon-green); }
+    .lights-row { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; margin-top:1rem; }
+    .light-item { background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; padding:1rem 1.5rem; text-align:center; min-width:120px; }
+    .light-num { font-family:'Bebas Neue',sans-serif; font-size:2rem; }
+    .light-label { font-size:.8rem; color:var(--text-muted); }
+    @media(max-width:768px){
+      .rider-table { font-size:.75rem; }
+      .rider-table th, .rider-table td { padding:.4rem .3rem; }
+      .mix-grid { grid-template-columns:repeat(3,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo"><svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Notas y Acordes</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="nav-links">
+      <a href="about.html">Acerca</a>
+      <a href="convocatorias.html">Convocatorias</a>
+      <a href="lineup.html">Lineup</a>
+      <a href="aliados.html">Aliados</a>
+      <a href="rider.html" class="active">Rider</a>
+    </div>
+  </nav>
+
+  <canvas id="particles" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+
+  <main class="page-content" style="position:relative; z-index:1;">
+
+    <!-- ===== HERO ===== -->
+    <section class="section reveal" style="text-align:center; padding-top:1rem;">
+      <h1 class="section-title glow-green" style="font-size:clamp(2rem,5vw,3rem);">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:.5rem;"><path d="M2 10s3-3 5-3c3 0 4 4 7 4s5-3 5-3"/><path d="M2 17s3-3 5-3c3 0 4 4 7 4s5-3 5-3"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+        Rider Técnico
+      </h1>
+      <p class="section-desc">Especificaciones técnicas de sonido, backline, microfonía e iluminación para las bandas participantes.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ===== SISTEMA FOH ===== -->
+    <section class="section reveal">
+      <div class="rider-card">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Sistema FOH
+        </h3>
+        <table class="rider-table">
+          <thead>
+            <tr><th>Equipo</th><th>Referencia</th><th>Detalles</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Line Array</td>
+              <td class="ref">RCF 12" Active</td>
+              <td>3 cajas en line array por cada lado + 2 subs doble en cada lado</td>
+            </tr>
+            <tr>
+              <td>Consola digital</td>
+              <td class="ref">MIDAS MR18 + PC</td>
+              <td><span class="rider-badge badge-green">18 canales</span> <span class="rider-badge badge-cyan">6 AUX</span></td>
+            </tr>
+            <tr>
+              <td>Subwoofers (tarima)</td>
+              <td class="ref">Beta 3 / Pro DJ 18"</td>
+              <td>Subs en tarima — sidefills</td>
+            </tr>
+            <tr>
+              <td>FOH refuerzo</td>
+              <td class="ref">Beta 3 Arenas</td>
+              <td>2 cabinas doble 15" + 2 cabinas 15"</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== MONITORES ===== -->
+    <section class="section reveal">
+      <div class="rider-card">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><circle cx="12" cy="14" r="4"/><line x1="12" y1="6" x2="12.01" y2="6"/></svg>
+          Sistema de Monitores
+        </h3>
+        <table class="rider-table">
+          <thead>
+            <tr><th>Cantidad</th><th>Referencia</th><th>Ubicación</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>3 monitores 12" de piso</td>
+              <td class="ref">RCF</td>
+              <td><span class="rider-badge badge-green">Front Fill</span></td>
+            </tr>
+            <tr>
+              <td>2 monitores 15" con trípode</td>
+              <td class="ref">Beta 3</td>
+              <td><span class="rider-badge badge-cyan">Side Fill</span></td>
+            </tr>
+            <tr>
+              <td>2 monitores 15" de piso</td>
+              <td class="ref">Beta 3</td>
+              <td><span class="rider-badge badge-orange">Drum Fill</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:1.5rem;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          Mezclas de monitoreo
+        </h3>
+        <div class="mix-grid">
+          <div class="mix-card">
+            <div class="mix-num">Mix 1</div>
+            <div class="mix-label">Front Fill</div>
+            <div class="mix-type">Cabina de piso 15"</div>
+          </div>
+          <div class="mix-card">
+            <div class="mix-num">Mix 2</div>
+            <div class="mix-label">Front Fill L + Side Fill L</div>
+            <div class="mix-type">Cabina de piso 15"</div>
+          </div>
+          <div class="mix-card">
+            <div class="mix-num">Mix 3</div>
+            <div class="mix-label">Front Fill R</div>
+            <div class="mix-type">Cabina de piso 15"</div>
+          </div>
+          <div class="mix-card">
+            <div class="mix-num">Mix 4</div>
+            <div class="mix-label">Side Fill L</div>
+            <div class="mix-type">Cabina doble 15"</div>
+          </div>
+          <div class="mix-card">
+            <div class="mix-num">Mix 5</div>
+            <div class="mix-label">Drum Fill</div>
+            <div class="mix-type">Cabina doble 15"</div>
+          </div>
+          <div class="mix-card">
+            <div class="mix-num">Mix 6</div>
+            <div class="mix-label">Subs</div>
+            <div class="mix-type">Cabinas 15"</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BACKLINE ===== -->
+    <section class="section reveal">
+      <div class="rider-card">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          Backline
+        </h3>
+
+        <div class="backline-item">
+          <div class="backline-icon" style="background:rgba(57,255,20,.1);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div>
+            <div class="backline-name">Batería PDP Pacific SX Series / Tama Magestage Classic</div>
+            <div class="backline-detail">
+              Bombo 20" · Toms 10", 12", 14" · Redoblante PDP FX · Stand para redoblante · Stand para hi-hat · 2 stands para crash · Stand para ride · Tapete · Silla
+            </div>
+          </div>
+        </div>
+
+        <div class="backline-item">
+          <div class="backline-icon" style="background:rgba(0,229,255,.1);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/></svg>
+          </div>
+          <div>
+            <div class="backline-name">Amplificador de guitarra 1</div>
+            <div class="backline-detail">Fender Frontman 212R</div>
+          </div>
+        </div>
+
+        <div class="backline-item">
+          <div class="backline-icon" style="background:rgba(0,229,255,.1);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/></svg>
+          </div>
+          <div>
+            <div class="backline-name">Amplificador de guitarra 2</div>
+            <div class="backline-detail">Marshall MG102CFX</div>
+          </div>
+        </div>
+
+        <div class="backline-item">
+          <div class="backline-icon" style="background:rgba(255,107,26,.1);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--neon-orange)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/></svg>
+          </div>
+          <div>
+            <div class="backline-name">Amplificador de bajo</div>
+            <div class="backline-detail">Fender Rumble 500</div>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--neon-orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p><strong>Importante:</strong> Cada banda debe llevar sus propios platos de batería.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MICRÓFONOS ===== -->
+    <section class="section reveal">
+      <div class="rider-card">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          Microfonía
+        </h3>
+        <table class="rider-table">
+          <thead>
+            <tr><th>Cantidad</th><th>Referencia</th><th>Uso</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>6</td>
+              <td class="ref">Behringer XM1800S</td>
+              <td>Voces principales y vientos</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td class="ref">Shure SM57</td>
+              <td>Amplificadores de guitarra</td>
+            </tr>
+            <tr>
+              <td>1 kit</td>
+              <td class="ref">AKG Session I</td>
+              <td>Kit de batería (8 micrófonos)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="color:var(--text-muted); font-size:.8rem; margin-top:.8rem;">7 bases de micrófono PROEL · 3 bases de guitarra/bajo</p>
+      </div>
+    </section>
+
+    <!-- ===== INPUT LIST ===== -->
+    <section class="section reveal">
+      <div class="rider-card">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Input List
+        </h3>
+        <div style="overflow-x:auto;">
+        <table class="rider-table">
+          <thead>
+            <tr><th style="width:2rem;">CH</th><th>Instrumento</th><th>Referencia</th><th>Stand</th><th>Insert</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="ch-num">1</td><td>Kick Out</td><td class="ref">AKG 52 Kit</td><td>Short Boom</td><td><span class="rider-badge badge-pink">Gate · Comp</span></td></tr>
+            <tr><td class="ch-num">2</td><td>Snare Up</td><td class="ref">Shure SM57</td><td>Claw</td><td><span class="rider-badge badge-pink">Gate · Comp</span></td></tr>
+            <tr><td class="ch-num">3</td><td>Tom 1</td><td class="ref">AKG 56 Kit</td><td>Claw</td><td><span class="rider-badge badge-pink">Gate · Comp</span></td></tr>
+            <tr><td class="ch-num">4</td><td>Tom 2</td><td class="ref">AKG 56 Kit</td><td>Claw</td><td><span class="rider-badge badge-pink">Gate · Comp</span></td></tr>
+            <tr><td class="ch-num">5</td><td>Tom 3</td><td class="ref">AKG 56 Kit</td><td>Claw</td><td><span class="rider-badge badge-pink">Gate · Comp</span></td></tr>
+            <tr><td class="ch-num">6</td><td>OH L</td><td class="ref">AKG 56 Kit</td><td>Boom</td><td>—</td></tr>
+            <tr><td class="ch-num">7</td><td>OH R</td><td class="ref">AKG 56 Kit</td><td>Boom</td><td>—</td></tr>
+            <tr><td class="ch-num">8</td><td>Bass</td><td class="ref">Fender Rumble 500 / XLR</td><td>XLR</td><td>—</td></tr>
+            <tr><td class="ch-num">9</td><td>Guitar 1</td><td class="ref">Fender Frontman 212R / Shure SM57</td><td>Boom</td><td>—</td></tr>
+            <tr><td class="ch-num">10</td><td>Guitar 2</td><td class="ref">Marshall MG102CFX / Shure SM57</td><td>Boom</td><td>—</td></tr>
+            <tr><td class="ch-num">11</td><td>Voz 1</td><td class="ref">Behringer XM1800S</td><td>Boom</td><td><span class="rider-badge badge-pink">Gate · Comp</span></td></tr>
+            <tr><td class="ch-num">12</td><td>Voz 2</td><td class="ref">Behringer XM1800S</td><td>Boom</td><td><span class="rider-badge badge-pink">Gate · Comp</span></td></tr>
+            <tr><td class="ch-num">13</td><td>Voz 3</td><td class="ref">Behringer XM1800S</td><td>Boom</td><td><span class="rider-badge badge-pink">Gate · Comp</span></td></tr>
+            <tr><td class="ch-num">14</td><td>Voz 4</td><td class="ref">Behringer XM1800S</td><td>Boom</td><td><span class="rider-badge badge-pink">Gate · Comp</span></td></tr>
+            <tr><td class="ch-num">15</td><td>Voz 5</td><td class="ref">Behringer XM1800S</td><td>Boom</td><td><span class="rider-badge badge-pink">Gate · Comp</span></td></tr>
+            <tr><td class="ch-num">16</td><td>Teclado</td><td class="ref">DI Behringer</td><td>XLR</td><td><span class="rider-badge badge-cyan">Comp</span></td></tr>
+            <tr><td class="ch-num">17</td><td>Secuencias</td><td class="ref">DI</td><td>XLR</td><td>—</td></tr>
+            <tr><td class="ch-num">18</td><td>Spotify</td><td class="ref">DI</td><td>XLR</td><td>—</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LUCES ===== -->
+    <section class="section reveal">
+      <div class="rider-card" style="text-align:center;">
+        <h3 style="justify-content:center;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2v1"/><path d="M12 7a4 4 0 0 1 4 4c0 2-1 3-2 4h-4c-1-1-2-2-2-4a4 4 0 0 1 4-4z"/></svg>
+          Iluminación
+        </h3>
+        <div class="lights-row">
+          <div class="light-item">
+            <div class="light-num" style="color:var(--neon-green);">14</div>
+            <div class="light-label">Luces LED</div>
+          </div>
+          <div class="light-item">
+            <div class="light-num" style="color:var(--neon-pink);">1</div>
+            <div class="light-label">Strober</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <div class="mascot-section reveal">
+      <img src="mono-neon.png" alt="Mono neón — mascota de Notas y Acordes" style="animation:float 4s ease-in-out infinite;">
+    </div>
+
+    <div style="text-align:center; margin-top:2rem;" class="reveal">
+      <a href="convocatorias.html" class="btn btn-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> Inscribe tu banda</a>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p class="neon-text">Notas y Acordes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></p>
+    <p>Hecho con <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--neon-green)" stroke="var(--neon-green)" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> en Sabaneta, Antioquia</p>
+    <p>100% sin ánimo de lucro</p>
+    <a href="https://wa.me/573213321171?text=Hola%2C%20quiero%20info%20sobre%20Notas%20y%20Acordes" target="_blank" rel="noopener" class="wa-footer-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> ¿Dudas? ¡Escríbenos!</a>
+  </footer>
+
+  <!-- ===== PARTICLES JS ===== -->
+  <script>
+  const c=document.getElementById('particles'),x=c.getContext('2d');
+  let w,h,pts=[];
+  function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;}
+  window.addEventListener('resize',resize);resize();
+  for(let i=0;i<50;i++) pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*2+1});
+  function draw(){x.clearRect(0,0,w,h);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fillStyle='rgba(57,255,20,.25)';x.fill();});
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);if(d<120){x.beginPath();x.moveTo(pts[i].x,pts[i].y);x.lineTo(pts[j].x,pts[j].y);x.strokeStyle=`rgba(57,255,20,${(.12*(1-d/120))})`;x.stroke();}}
+  requestAnimationFrame(draw);}draw();
+  </script>
+
+  <!-- Share FAB -->
+  <div class="share-container">
+    <button class="share-fab" id="share-fab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+    <div class="share-menu" id="share-menu">
+      <button onclick="shareWhatsApp()" class="share-option"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--neon-green)" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg> WhatsApp</button>
+      <button onclick="copyLink()" class="share-option share-copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Copiar link</button>
+    </div>
+  </div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- ===== JS ===== -->
+  <script>
+  // Scroll reveal
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  // Hamburger
+  const hamburger=document.getElementById('hamburger'),navLinks=document.getElementById('nav-links');
+  if(hamburger){hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');navLinks.classList.toggle('active');});navLinks.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{hamburger.classList.remove('active');navLinks.classList.remove('active');}));}
+  // Share
+  const shareFab=document.getElementById('share-fab'),shareMenu=document.getElementById('share-menu');
+  if(shareFab){shareFab.addEventListener('click',()=>shareMenu.classList.toggle('active'));document.addEventListener('click',e=>{if(!e.target.closest('.share-container'))shareMenu.classList.remove('active');});}
+  function shareWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent('Notas y Acordes — Rider Técnico\n'+window.location.href),'_blank');}
+  function copyLink(){navigator.clipboard.writeText(window.location.href).then(()=>{const b=document.querySelector('.share-copy');if(b){b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar link',2000);}});}
+  // Cursor glow
+  if(window.matchMedia('(pointer:fine)').matches){const g=document.getElementById('cursor-glow');if(g)document.addEventListener('mousemove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';g.style.opacity='1';});}
+  </script>
+</body>
+</html>
