@@ -349,26 +349,45 @@
 
     .sponsors .section-title { color: var(--neon-pink); }
 
+    .sponsor-category {
+      margin-bottom: 2.5rem;
+    }
+
+    .sponsor-category-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
     .sponsor-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 2rem;
+      gap: 1.5rem;
       justify-content: center;
-      align-items: center;
+      align-items: stretch;
     }
 
     .sponsor-item {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 16px;
-      padding: 1.5rem 2.5rem;
-      transition: border-color 0.3s;
+      padding: 1.5rem 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 150px;
     }
-    .sponsor-item:hover { border-color: var(--neon-pink); }
+    .sponsor-item:hover { border-color: var(--neon-pink); transform: translateY(-3px); }
 
     .sponsor-item .emoji { font-size: 2rem; margin-bottom: 0.5rem; }
-    .sponsor-item h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
-    .sponsor-item p { font-size: 0.85rem; color: var(--text-muted); }
+    .sponsor-item h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; text-align: center; }
+    .sponsor-item p { font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+    .sponsor-item .ig-handle { font-size: 0.8rem; color: var(--neon-cyan); margin-top: 0.4rem; }
 
     /* ========== FOOTER ========== */
     footer {
@@ -524,7 +543,7 @@
   <section class="convocatorias" id="convocatorias">
     <h2 class="section-title glow-orange">Convocatorias Abiertas</h2>
     <p class="section-desc">
-      ¿Querés participar? Las inscripciones están abiertas hasta el 8 de enero de 2027. ¡Animate!
+      ¿Querés participar? Las inscripciones están abiertas hasta el <strong style="color:var(--neon-cyan);">8 de enero de 2027</strong>. ¡Animate!
     </p>
 
     <div class="conv-cards">
@@ -538,7 +557,7 @@
           <li>Link de Spotify, YouTube o reproductor</li>
           <li>Link de Instagram o red social</li>
         </ul>
-        <a href="https://docs.google.com/forms/d/1AFg3SUF0073ymV71MxwurGm2rzLih4rCfBLO9S8elrE/viewform" target="_blank" class="btn btn-green">🎤 Inscribir banda</a>
+        <a href="https://forms.gle/GhJDbp2aTfZDuvjA7" target="_blank" class="btn btn-green">🎤 Inscribir banda</a>
       </div>
 
       <div class="conv-card emprendimientos">
@@ -551,7 +570,7 @@
           <li>Número de celular</li>
           <li>Link de Instagram o red social</li>
         </ul>
-        <a href="https://docs.google.com/forms/d/1zaTDedAEIRCBAsR-Vw4N8ym5n_62M_Iv7DBvYEWv2iA/viewform" target="_blank" class="btn btn-orange">🛍️ Inscribir emprendimiento</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScNPROaPQR2ucfzueCuYC0XDeI6-vjDfZG85hnKRmTmNJhypA/viewform" target="_blank" class="btn btn-orange">🛍️ Inscribir emprendimiento</a>
       </div>
     </div>
   </section>
@@ -563,21 +582,72 @@
       Gracias a quienes aportan para que Notas y Acordes sea una realidad.
     </p>
 
-    <div class="sponsor-grid">
-      <div class="sponsor-item">
-        <div class="emoji">🎸</div>
-        <h4>Soundcheck</h4>
-        <p>Sonido y backline</p>
+    <!-- Organizan -->
+    <div class="sponsor-category">
+      <h3 class="sponsor-category-title" style="color:var(--neon-green);">Organizan</h3>
+      <div class="sponsor-grid">
+        <a href="https://www.instagram.com/noisecreww" target="_blank" class="sponsor-item">
+          <div class="emoji">🎵</div>
+          <h4>Noise Crew</h4>
+          <p>Producción y organización</p>
+          <span class="ig-handle">@noisecreww</span>
+        </a>
+        <a href="https://www.instagram.com/soundcheck_studio_" target="_blank" class="sponsor-item">
+          <div class="emoji">🎸</div>
+          <h4>Soundcheck</h4>
+          <p>Sonido y backline</p>
+          <span class="ig-handle">@soundcheck_studio_</span>
+        </a>
       </div>
-      <div class="sponsor-item">
-        <div class="emoji">🏕️</div>
-        <h4>Juventudes Sabaneta</h4>
-        <p>Espacio, tarima y carpas</p>
+    </div>
+
+    <!-- Beneficiario -->
+    <div class="sponsor-category">
+      <h3 class="sponsor-category-title" style="color:var(--neon-orange);">Beneficiario</h3>
+      <div class="sponsor-grid">
+        <a href="https://www.instagram.com/tejidosolidario.tesol" target="_blank" class="sponsor-item">
+          <div class="emoji">💛</div>
+          <h4>Tejido Solidario — TESOL</h4>
+          <p>Fundación beneficiaria de los útiles escolares</p>
+          <span class="ig-handle">@tejidosolidario.tesol</span>
+        </a>
       </div>
-      <div class="sponsor-item">
-        <div class="emoji">🎵</div>
-        <h4>Noise Crew</h4>
-        <p>Organización</p>
+    </div>
+
+    <!-- Apoyan -->
+    <div class="sponsor-category">
+      <h3 class="sponsor-category-title" style="color:var(--neon-cyan);">Apoyan</h3>
+      <div class="sponsor-grid">
+        <a href="https://www.instagram.com/cmj_sabaneta" target="_blank" class="sponsor-item">
+          <div class="emoji">🏛️</div>
+          <h4>CMJ Sabaneta</h4>
+          <p>Consejo Municipal de Juventud</p>
+          <span class="ig-handle">@cmj_sabaneta</span>
+        </a>
+        <a href="https://www.instagram.com/juventudessabaneta" target="_blank" class="sponsor-item">
+          <div class="emoji">🏕️</div>
+          <h4>Juventudes Sabaneta</h4>
+          <p>Espacio, tarima y carpas</p>
+          <span class="ig-handle">@juventudessabaneta</span>
+        </a>
+        <a href="https://www.instagram.com/mederockcom" target="_blank" class="sponsor-item">
+          <div class="emoji">🤘</div>
+          <h4>Mederock</h4>
+          <p>Medio aliado</p>
+          <span class="ig-handle">@mederockcom</span>
+        </a>
+        <a href="https://www.instagram.com/aburra_noise" target="_blank" class="sponsor-item">
+          <div class="emoji">🔊</div>
+          <h4>Aburrá Noise</h4>
+          <p>Medio aliado</p>
+          <span class="ig-handle">@aburra_noise</span>
+        </a>
+        <a href="https://www.instagram.com/sabanetoke" target="_blank" class="sponsor-item">
+          <div class="emoji">🎤</div>
+          <h4>Sabanetoke</h4>
+          <p>Festival aliado</p>
+          <span class="ig-handle">@sabanetoke</span>
+        </a>
       </div>
     </div>
   </section>
