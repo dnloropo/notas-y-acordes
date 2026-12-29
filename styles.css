@@ -996,7 +996,8 @@ footer .neon-text {
     transition: opacity 0.3s;
     z-index: 105;
   }
-  .nav-links.open {
+  .nav-links.open,
+  .nav-links.active {
     opacity: 1;
     pointer-events: auto;
   }
