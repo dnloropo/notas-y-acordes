@@ -344,9 +344,9 @@
     (async()=>{
       const el=document.getElementById('visit-count');
       try{
-        const r=await fetch('https://api.counterapi.dev/v1/festivalnotasyacordes/visits/up');
+        const r=await fetch('https://countapi.mileshilliard.com/api/v1/hit/festivalnotasyacordes-visits');
         const d=await r.json();
-        if(d.count) el.textContent=d.count.toLocaleString('es-CO');
+        if(d.value) el.textContent=d.value.toLocaleString('es-CO');
         else el.textContent='—';
       }catch(e){el.textContent='—';}
     })();
