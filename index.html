@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notas y Acordes 🎶 Concierto Benéfico</title>
+  <meta name="description" content="Notas y Acordes — Concierto benéfico para recolectar útiles escolares. 30 de enero de 2027, Sabaneta, Antioquia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --neon-green: #39ff14;
+      --neon-cyan: #00e5ff;
+      --neon-orange: #ff6b1a;
+      --neon-pink: #ff2d7b;
+      --neon-yellow: #ffe01b;
+      --text: #e0e0e0;
+      --text-muted: #8a8a9a;
+      --card-bg: #12121a;
+      --card-border: #1e1e2e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Neon glow utilities */
+    .glow-green { text-shadow: 0 0 10px var(--neon-green), 0 0 40px rgba(57,255,20,0.3); }
+    .glow-cyan { text-shadow: 0 0 10px var(--neon-cyan), 0 0 40px rgba(0,229,255,0.3); }
+    .glow-orange { text-shadow: 0 0 10px var(--neon-orange), 0 0 40px rgba(255,107,26,0.3); }
+    .glow-pink { text-shadow: 0 0 10px var(--neon-pink), 0 0 40px rgba(255,45,123,0.3); }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(57,255,20,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(0,229,255,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 90%, rgba(255,45,123,0.05) 0%, transparent 50%),
+        var(--bg);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Cpath d='M30 0v60M0 30h60' stroke='%23ffffff' stroke-width='0.3' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-emoji {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      line-height: 0.95;
+      color: var(--neon-green);
+      text-shadow:
+        0 0 20px var(--neon-green),
+        0 0 60px rgba(57,255,20,0.4),
+        0 0 100px rgba(57,255,20,0.2);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-sub {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--neon-orange);
+      text-shadow: 0 0 15px rgba(255,107,26,0.5);
+      letter-spacing: 0.15em;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .hero-detail span.icon {
+      font-size: 1.3rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 2px solid;
+      cursor: pointer;
+    }
+
+    .btn-green {
+      background: var(--neon-green);
+      border-color: var(--neon-green);
+      color: #0a0a0f;
+      box-shadow: 0 0 20px rgba(57,255,20,0.3);
+    }
+    .btn-green:hover {
+      box-shadow: 0 0 40px rgba(57,255,20,0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-cyan {
+      background: transparent;
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0,229,255,0.2);
+    }
+    .btn-cyan:hover {
+      background: var(--neon-cyan);
+      color: #0a0a0f;
+      box-shadow: 0 0 40px rgba(0,229,255,0.4);
+      transform: translateY(-2px);
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 650px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ========== ABOUT ========== */
+    .about {
+      border-top: 1px solid var(--card-border);
+    }
+
+    .about .section-title { color: var(--neon-cyan); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .about-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .about-card:hover {
+      border-color: var(--neon-cyan);
+      transform: translateY(-4px);
+    }
+
+    .about-card .emoji {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .about-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ========== CONVOCATORIAS ========== */
+    .convocatorias {
+      border-top: 1px solid var(--card-border);
+    }
+
+    .convocatorias .section-title { color: var(--neon-orange); }
+
+    .conv-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .conv-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .conv-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .conv-card.bandas::before {
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+    }
+    .conv-card.emprendimientos::before {
+      background: linear-gradient(90deg, var(--neon-orange), var(--neon-pink));
+    }
+
+    .conv-card:hover {
+      transform: translateY(-6px);
+    }
+    .conv-card.bandas:hover {
+      border-color: var(--neon-green);
+      box-shadow: 0 10px 40px rgba(57,255,20,0.1);
+    }
+    .conv-card.emprendimientos:hover {
+      border-color: var(--neon-orange);
+      box-shadow: 0 10px 40px rgba(255,107,26,0.1);
+    }
+
+    .conv-card .card-emoji {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .conv-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+    .conv-card.bandas h3 { color: var(--neon-green); }
+    .conv-card.emprendimientos h3 { color: var(--neon-orange); }
+
+    .conv-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .conv-card ul {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+
+    .conv-card ul li {
+      padding: 0.4rem 0;
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .conv-card ul li::before {
+      content: '→';
+      color: var(--neon-cyan);
+      font-weight: bold;
+    }
+
+    .conv-card .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-orange {
+      background: var(--neon-orange);
+      border-color: var(--neon-orange);
+      color: #0a0a0f;
+      box-shadow: 0 0 20px rgba(255,107,26,0.3);
+    }
+    .btn-orange:hover {
+      box-shadow: 0 0 40px rgba(255,107,26,0.5);
+      transform: translateY(-2px);
+    }
+
+    /* ========== SPONSORS ========== */
+    .sponsors {
+      border-top: 1px solid var(--card-border);
+      text-align: center;
+    }
+
+    .sponsors .section-title { color: var(--neon-pink); }
+
+    .sponsor-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .sponsor-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.5rem 2.5rem;
+      transition: border-color 0.3s;
+    }
+    .sponsor-item:hover { border-color: var(--neon-pink); }
+
+    .sponsor-item .emoji { font-size: 2rem; margin-bottom: 0.5rem; }
+    .sponsor-item h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .sponsor-item p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* ========== FOOTER ========== */
+    footer {
+      border-top: 1px solid var(--card-border);
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    footer .neon-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      color: var(--neon-green);
+      text-shadow: 0 0 10px rgba(57,255,20,0.4);
+      letter-spacing: 0.08em;
+    }
+
+    /* ========== COUNTDOWN ========== */
+    .countdown {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .countdown-item {
+      text-align: center;
+    }
+
+    .countdown-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      color: var(--neon-cyan);
+      text-shadow: 0 0 15px rgba(0,229,255,0.5);
+      line-height: 1;
+    }
+
+    .countdown-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ========== SPLASHES ========== */
+    .splash {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0.15;
+    }
+    .splash-1 {
+      width: 300px; height: 300px;
+      background: var(--neon-pink);
+      bottom: -50px; left: -50px;
+    }
+    .splash-2 {
+      width: 200px; height: 200px;
+      background: var(--neon-green);
+      top: 10%; right: -30px;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 600px) {
+      .hero { padding: 1.5rem 1rem; }
+      .hero-details { flex-direction: column; align-items: center; }
+      .hero-cta { flex-direction: column; align-items: center; }
+      .btn { width: 100%; justify-content: center; }
+      section { padding: 3rem 1rem; }
+      .countdown { gap: 1rem; }
+      .conv-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="splash splash-1"></div>
+    <div class="splash splash-2"></div>
+
+    <div class="hero-emoji">🎸</div>
+
+    <h1>Notas y<br>Acordes</h1>
+    <p class="hero-sub">Concierto Benéfico · Útiles Escolares</p>
+
+    <div class="countdown" id="countdown">
+      <div class="countdown-item">
+        <div class="countdown-num" id="cd-days">--</div>
+        <div class="countdown-label">Días</div>
+      </div>
+      <div class="countdown-item">
+        <div class="countdown-num" id="cd-hours">--</div>
+        <div class="countdown-label">Horas</div>
+      </div>
+      <div class="countdown-item">
+        <div class="countdown-num" id="cd-mins">--</div>
+        <div class="countdown-label">Min</div>
+      </div>
+      <div class="countdown-item">
+        <div class="countdown-num" id="cd-secs">--</div>
+        <div class="countdown-label">Seg</div>
+      </div>
+    </div>
+
+    <div class="hero-details">
+      <div class="hero-detail"><span class="icon">🗓️</span> Sábado 30 de enero de 2027</div>
+      <div class="hero-detail"><span class="icon">📍</span> Sabaneta, Antioquia</div>
+      <div class="hero-detail"><span class="icon">🎵</span> Entrada libre</div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#convocatorias" class="btn btn-green">📋 Inscribite</a>
+      <a href="#about" class="btn btn-cyan">Conocé más</a>
+    </div>
+  </header>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <h2 class="section-title glow-cyan">¿Qué es Notas y Acordes?</h2>
+    <p class="section-desc">
+      Un concierto benéfico organizado con el fin de recolectar útiles escolares para quienes más lo necesitan. Un evento 100% sin ánimo de lucro, hecho por puro amor al arte y a la comunidad.
+    </p>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="emoji">🎶</div>
+        <h3>Música en vivo</h3>
+        <p>Bandas y solistas jóvenes de la región suben a la tarima a compartir su talento.</p>
+      </div>
+      <div class="about-card">
+        <div class="emoji">🚀</div>
+        <h3>Emprendimientos</h3>
+        <p>Espacio para emprendedores locales que quieran mostrar sus productos y conectar con nuevas personas.</p>
+      </div>
+      <div class="about-card">
+        <div class="emoji">📚</div>
+        <h3>Causa solidaria</h3>
+        <p>La entrada es un kit de útiles escolares. Entre todos hacemos que más niños arranquen bien el año.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONVOCATORIAS ===== -->
+  <section class="convocatorias" id="convocatorias">
+    <h2 class="section-title glow-orange">Convocatorias Abiertas</h2>
+    <p class="section-desc">
+      ¿Querés participar? Las inscripciones están abiertas hasta el 8 de enero de 2027. ¡Animate!
+    </p>
+
+    <div class="conv-cards">
+      <div class="conv-card bandas">
+        <div class="card-emoji">🎸</div>
+        <h3>Bandas y Solistas</h3>
+        <p>Si tenés una banda o sos solista, esta es tu oportunidad de subir a la tarima en Sabaneta.</p>
+        <ul>
+          <li>Nombre de la banda o proyecto</li>
+          <li>Responsable del proyecto</li>
+          <li>Link de Spotify, YouTube o reproductor</li>
+          <li>Link de Instagram o red social</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/1AFg3SUF0073ymV71MxwurGm2rzLih4rCfBLO9S8elrE/viewform" target="_blank" class="btn btn-green">🎤 Inscribir banda</a>
+      </div>
+
+      <div class="conv-card emprendimientos">
+        <div class="card-emoji">🚀</div>
+        <h3>Emprendimientos</h3>
+        <p>Mostrá tus productos, conectá con nuevas personas y hacé parte de un espacio que impulsa el talento local.</p>
+        <ul>
+          <li>Nombre del emprendimiento</li>
+          <li>Responsable del proyecto</li>
+          <li>Número de celular</li>
+          <li>Link de Instagram o red social</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/1zaTDedAEIRCBAsR-Vw4N8ym5n_62M_Iv7DBvYEWv2iA/viewform" target="_blank" class="btn btn-orange">🛍️ Inscribir emprendimiento</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPONSORS ===== -->
+  <section class="sponsors" id="sponsors">
+    <h2 class="section-title glow-pink">Hacen Posible Este Evento</h2>
+    <p class="section-desc" style="margin-left:auto;margin-right:auto;">
+      Gracias a quienes aportan para que Notas y Acordes sea una realidad.
+    </p>
+
+    <div class="sponsor-grid">
+      <div class="sponsor-item">
+        <div class="emoji">🎸</div>
+        <h4>Soundcheck</h4>
+        <p>Sonido y backline</p>
+      </div>
+      <div class="sponsor-item">
+        <div class="emoji">🏕️</div>
+        <h4>Juventudes Sabaneta</h4>
+        <p>Espacio, tarima y carpas</p>
+      </div>
+      <div class="sponsor-item">
+        <div class="emoji">🎵</div>
+        <h4>Noise Crew</h4>
+        <p>Organización</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p class="neon-text">Notas y Acordes 🎶</p>
+    <p>Hecho con 💚 en Sabaneta, Antioquia</p>
+    <p>100% sin ánimo de lucro</p>
+  </footer>
+
+  <script>
+    // Countdown to January 30, 2027
+    function updateCountdown() {
+      const target = new Date('2027-01-30T14:00:00-05:00');
+      const now = new Date();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '<p style="color:var(--neon-green);font-family:Bebas Neue;font-size:2rem;">¡Hoy es el día! 🎶</p>';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').textContent = days;
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
