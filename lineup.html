@@ -198,18 +198,44 @@
 
     <div class="divider"></div>
 
-    <!-- ===== SPOTIFY PLACEHOLDER ===== -->
+    <!-- ===== REPRODUCTOR DE MÚSICA ===== -->
     <section class="section reveal" style="text-align:center;">
-      <h2 class="section-title" style="font-size:1.6rem;">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--neon-green)" stroke="none" style="vertical-align:middle; margin-right:.5rem;"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381C8.88 5.7 15.84 5.94 20.1 8.46c.54.3.72 1.02.42 1.56-.301.42-1.02.6-1.44.36z"/></svg>
-        Playlist del Festival
+      <h2 class="section-title glow-green" style="font-size:1.6rem;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:.5rem;"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        Escucha las bandas
       </h2>
-      <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:2rem; max-width:500px; margin:0 auto;">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.4; margin-bottom:1rem;"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        <p style="color:var(--text-muted); font-size:.95rem;">La playlist se activará cuando se anuncien las bandas confirmadas</p>
-        <p style="color:var(--neon-green); font-size:.85rem; margin-top:.5rem;">Próximamente</p>
-      </div>
+      <p class="section-desc" style="margin:0 auto 1.5rem;">Cuando se confirmen las bandas, podrás escuchar sus canciones aquí mismo.</p>
+      <div id="playlist-container" style="max-width:500px; margin:0 auto;"></div>
     </section>
+
+    <!-- ===== MINI PLAYER FLOTANTE ===== -->
+    <div id="mini-player" class="mini-player hidden">
+      <div class="mp-info">
+        <div class="mp-equalizer" id="mp-eq">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="mp-text">
+          <div class="mp-band" id="mp-band">—</div>
+          <div class="mp-song" id="mp-song">Sin reproducir</div>
+        </div>
+      </div>
+      <div class="mp-progress-wrap" id="mp-progress-wrap">
+        <div class="mp-progress" id="mp-progress"></div>
+      </div>
+      <div class="mp-controls">
+        <button class="mp-btn" id="mp-shuffle" title="Aleatorio">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        </button>
+        <button class="mp-btn mp-btn-play" id="mp-play" title="Reproducir">
+          <svg id="mp-icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <svg id="mp-icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button class="mp-btn" id="mp-next" title="Siguiente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        </button>
+      </div>
+    </div>
+    <audio id="audio-player" preload="none"></audio>
 
     <div class="divider"></div>
 
@@ -277,6 +303,203 @@
   function copyLink(){navigator.clipboard.writeText(window.location.href).then(()=>{const b=document.querySelector('.share-copy');if(b){b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar link',2000);}});}
   // Cursor glow
   if(window.matchMedia('(pointer:fine)').matches){const g=document.getElementById('cursor-glow');if(g)document.addEventListener('mousemove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';g.style.opacity='1';});}
+
+  // ===== REPRODUCTOR DE MÚSICA =====
+  (function(){
+    // ══════════════════════════════════════════════
+    // PLAYLIST — Agrega las canciones aquí cuando
+    // se confirmen las bandas. Formato:
+    //   { band: 'Nombre', song: 'Canción', url: 'ruta/o/link.mp3' }
+    //
+    // Las URLs pueden ser:
+    //   - Archivos .mp3/.ogg/.wav subidos a este repo
+    //   - URLs directas de audio (SoundCloud, etc.)
+    // ══════════════════════════════════════════════
+    const playlist = [
+      // Ejemplo (descomentar cuando haya bandas):
+      // { band: 'Banda Ejemplo', song: 'Canción Demo', url: 'audio/demo.mp3' },
+    ];
+
+    const container = document.getElementById('playlist-container');
+    const miniPlayer = document.getElementById('mini-player');
+    const audio = document.getElementById('audio-player');
+    const mpBand = document.getElementById('mp-band');
+    const mpSong = document.getElementById('mp-song');
+    const mpPlay = document.getElementById('mp-play');
+    const mpNext = document.getElementById('mp-next');
+    const mpShuffle = document.getElementById('mp-shuffle');
+    const mpProgress = document.getElementById('mp-progress');
+    const mpProgressWrap = document.getElementById('mp-progress-wrap');
+    const mpEq = document.getElementById('mp-eq');
+    const iconPlay = document.getElementById('mp-icon-play');
+    const iconPause = document.getElementById('mp-icon-pause');
+
+    let currentIndex = -1;
+    let isShuffled = true;
+    let shuffledOrder = [];
+
+    // Renderizar playlist o estado vacío
+    function renderPlaylist() {
+      if (playlist.length === 0) {
+        container.innerHTML = `
+          <div class="playlist-card playlist-empty">
+            <div class="playlist-empty-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <p>Las canciones de las bandas se reproducirán directamente aquí</p>
+            <p class="coming-soon">Próximamente — cuando se confirmen las bandas</p>
+          </div>`;
+        return;
+      }
+
+      let html = '<div class="playlist-card">';
+      html += '<div style="margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;">';
+      html += '<span style="color:var(--neon-green);font-family:Bebas Neue,sans-serif;font-size:1.1rem;">'+playlist.length+' canciones</span>';
+      html += '<button id="pl-shuffle-all" style="background:rgba(57,255,20,.1);border:1px solid rgba(57,255,20,.3);color:var(--neon-green);padding:.4rem .8rem;border-radius:8px;cursor:pointer;font-size:.8rem;transition:all .3s;" onmouseover="this.style.background=\'rgba(57,255,20,.2)\'" onmouseout="this.style.background=\'rgba(57,255,20,.1)\'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:.3rem;"><polygon points="5 3 19 12 5 21 5 3"/></svg>Reproducir aleatorio</button>';
+      html += '</div>';
+
+      playlist.forEach(function(track, i) {
+        html += '<div class="playlist-track" data-index="'+i+'">';
+        html += '<span class="playlist-track-num">'+(i+1)+'</span>';
+        html += '<div class="playlist-track-info">';
+        html += '<div class="playlist-track-band">'+track.band+'</div>';
+        html += '<div class="playlist-track-song">'+track.song+'</div>';
+        html += '</div>';
+        html += '<div class="playlist-eq-icon"><span></span><span></span><span></span></div>';
+        html += '</div>';
+      });
+      html += '</div>';
+      container.innerHTML = html;
+
+      // Click en cada track
+      container.querySelectorAll('.playlist-track').forEach(function(el) {
+        el.addEventListener('click', function() {
+          var idx = parseInt(this.getAttribute('data-index'));
+          playTrack(idx);
+        });
+      });
+
+      // Botón shuffle all
+      var shuffleBtn = document.getElementById('pl-shuffle-all');
+      if (shuffleBtn) {
+        shuffleBtn.addEventListener('click', function() {
+          shuffleAndPlay();
+        });
+      }
+    }
+
+    function shuffleArray(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+
+    function shuffleAndPlay() {
+      if (playlist.length === 0) return;
+      shuffledOrder = shuffleArray(Array.from({length: playlist.length}, function(_, i) { return i; }));
+      isShuffled = true;
+      mpShuffle.classList.add('active');
+      playTrack(shuffledOrder[0]);
+    }
+
+    function playTrack(index) {
+      if (index < 0 || index >= playlist.length) return;
+      currentIndex = index;
+      var track = playlist[index];
+      audio.src = track.url;
+      audio.play().catch(function(){});
+      mpBand.textContent = track.band;
+      mpSong.textContent = track.song;
+      miniPlayer.classList.remove('hidden');
+      iconPlay.style.display = 'none';
+      iconPause.style.display = 'block';
+      mpEq.classList.add('playing');
+      updatePlaylistUI();
+    }
+
+    function updatePlaylistUI() {
+      container.querySelectorAll('.playlist-track').forEach(function(el) {
+        el.classList.remove('active');
+        if (parseInt(el.getAttribute('data-index')) === currentIndex) {
+          el.classList.add('active');
+        }
+      });
+    }
+
+    function getNextIndex() {
+      if (playlist.length === 0) return -1;
+      if (isShuffled && shuffledOrder.length > 0) {
+        var pos = shuffledOrder.indexOf(currentIndex);
+        var next = (pos + 1) % shuffledOrder.length;
+        if (next === 0) shuffledOrder = shuffleArray(shuffledOrder);
+        return shuffledOrder[next];
+      }
+      return (currentIndex + 1) % playlist.length;
+    }
+
+    // Controles
+    if (mpPlay) {
+      mpPlay.addEventListener('click', function() {
+        if (playlist.length === 0) return;
+        if (currentIndex === -1) { shuffleAndPlay(); return; }
+        if (audio.paused) {
+          audio.play().catch(function(){});
+          iconPlay.style.display = 'none';
+          iconPause.style.display = 'block';
+          mpEq.classList.add('playing');
+        } else {
+          audio.pause();
+          iconPlay.style.display = 'block';
+          iconPause.style.display = 'none';
+          mpEq.classList.remove('playing');
+        }
+      });
+    }
+
+    if (mpNext) {
+      mpNext.addEventListener('click', function() {
+        var next = getNextIndex();
+        if (next >= 0) playTrack(next);
+      });
+    }
+
+    if (mpShuffle) {
+      mpShuffle.addEventListener('click', function() {
+        isShuffled = !isShuffled;
+        mpShuffle.classList.toggle('active', isShuffled);
+        if (isShuffled) {
+          shuffledOrder = shuffleArray(Array.from({length: playlist.length}, function(_, i) { return i; }));
+        }
+      });
+    }
+
+    // Progreso
+    audio.addEventListener('timeupdate', function() {
+      if (audio.duration) {
+        mpProgress.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      }
+    });
+
+    audio.addEventListener('ended', function() {
+      var next = getNextIndex();
+      if (next >= 0) playTrack(next);
+    });
+
+    if (mpProgressWrap) {
+      mpProgressWrap.addEventListener('click', function(e) {
+        if (!audio.duration) return;
+        var rect = this.getBoundingClientRect();
+        var pct = (e.clientX - rect.left) / rect.width;
+        audio.currentTime = pct * audio.duration;
+      });
+    }
+
+    // Inicializar
+    renderPlaylist();
+  })();
   </script>
 
 </body>

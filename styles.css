@@ -1237,8 +1237,247 @@ footer .neon-text {
   transform: translateY(0);
 }
 
+/* ===== MINI PLAYER ===== */
+.mini-player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(10,10,15,.95), rgba(10,10,15,.99));
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--neon-green);
+  box-shadow: 0 -4px 30px rgba(57,255,20,.15);
+  z-index: 200;
+  padding: .6rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  transition: transform .4s ease, opacity .4s ease;
+}
+.mini-player.hidden {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.mp-info {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex: 1;
+  min-width: 0;
+}
+.mp-equalizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 20px;
+  min-width: 20px;
+}
+.mp-equalizer span {
+  display: block;
+  width: 3px;
+  background: var(--neon-green);
+  border-radius: 2px;
+  height: 4px;
+  transition: height .2s;
+}
+.mp-equalizer.playing span {
+  animation: eq-bar .8s ease-in-out infinite alternate;
+}
+.mp-equalizer.playing span:nth-child(1) { animation-delay: 0s; }
+.mp-equalizer.playing span:nth-child(2) { animation-delay: .15s; }
+.mp-equalizer.playing span:nth-child(3) { animation-delay: .3s; }
+.mp-equalizer.playing span:nth-child(4) { animation-delay: .1s; }
+@keyframes eq-bar {
+  0% { height: 4px; }
+  100% { height: 18px; }
+}
+.mp-text {
+  min-width: 0;
+  overflow: hidden;
+}
+.mp-band {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  color: var(--neon-green);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.1;
+}
+.mp-song {
+  font-size: .75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mp-progress-wrap {
+  width: 100%;
+  height: 3px;
+  background: rgba(255,255,255,.08);
+  border-radius: 3px;
+  cursor: pointer;
+  order: 3;
+  position: relative;
+}
+.mp-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+  border-radius: 3px;
+  width: 0%;
+  transition: width .3s linear;
+  position: relative;
+}
+.mp-progress::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  width: 9px;
+  height: 9px;
+  background: var(--neon-green);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--neon-green);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.mp-progress-wrap:hover .mp-progress::after { opacity: 1; }
+.mp-controls {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+}
+.mp-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: .4rem;
+  border-radius: 50%;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mp-btn:hover {
+  color: var(--neon-green);
+  background: rgba(57,255,20,.1);
+}
+.mp-btn-play {
+  color: var(--neon-green);
+  background: rgba(57,255,20,.12);
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(57,255,20,.3);
+}
+.mp-btn-play:hover {
+  background: rgba(57,255,20,.25);
+  box-shadow: 0 0 12px rgba(57,255,20,.3);
+}
+.mp-btn.active {
+  color: var(--neon-cyan);
+}
+/* Playlist container on page */
+.playlist-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: left;
+}
+.playlist-track {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .7rem .8rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all .3s;
+  border: 1px solid transparent;
+}
+.playlist-track:hover {
+  background: rgba(57,255,20,.05);
+  border-color: rgba(57,255,20,.15);
+}
+.playlist-track.active {
+  background: rgba(57,255,20,.08);
+  border-color: rgba(57,255,20,.25);
+}
+.playlist-track-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  min-width: 24px;
+  text-align: center;
+}
+.playlist-track.active .playlist-track-num {
+  color: var(--neon-green);
+}
+.playlist-track-info {
+  flex: 1;
+  min-width: 0;
+}
+.playlist-track-band {
+  font-size: .9rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.playlist-track-song {
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+.playlist-track-dur {
+  font-size: .78rem;
+  color: var(--text-muted);
+  font-family: 'Bebas Neue', sans-serif;
+}
+.playlist-eq-icon {
+  display: none;
+  align-items: flex-end;
+  gap: 1px;
+  height: 14px;
+}
+.playlist-track.active .playlist-eq-icon {
+  display: flex;
+}
+.playlist-eq-icon span {
+  display: block;
+  width: 2px;
+  background: var(--neon-green);
+  border-radius: 1px;
+  animation: eq-bar .6s ease-in-out infinite alternate;
+}
+.playlist-eq-icon span:nth-child(1) { animation-delay: 0s; height: 4px; }
+.playlist-eq-icon span:nth-child(2) { animation-delay: .1s; height: 8px; }
+.playlist-eq-icon span:nth-child(3) { animation-delay: .2s; height: 6px; }
+.playlist-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.playlist-empty-icon {
+  opacity: .3;
+  margin-bottom: 1rem;
+}
+.playlist-empty p {
+  color: var(--text-muted);
+  font-size: .95rem;
+  margin-bottom: .5rem;
+}
+.playlist-empty .coming-soon {
+  color: var(--neon-green);
+  font-size: .85rem;
+  animation: neon-flicker 3s ease-in-out infinite;
+}
+
 @media(max-width:768px){
   .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
   .gallery-item img { height: 140px; }
   .band-time { font-size: 1.1rem; min-width: 70px; }
+  .mini-player { padding: .5rem .8rem; }
+  .mp-band { font-size: .9rem; }
+  .mp-btn-play { width: 36px; height: 36px; }
 }
