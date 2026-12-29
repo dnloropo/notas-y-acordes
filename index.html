@@ -30,7 +30,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 2rem 1.5rem;
+      padding: 5rem 1.5rem 2rem;
       position: relative;
       background:
         radial-gradient(ellipse at 20% 50%, rgba(57,255,20,0.06) 0%, transparent 60%),
@@ -121,7 +121,8 @@
   <!-- ===== NAV ===== -->
   <nav class="nav">
     <a href="index.html" class="nav-logo"><svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Notas y Acordes</a>
-    <div class="nav-links">
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="nav-links">
       <a href="about.html">Acerca</a>
       <a href="convocatorias.html">Convocatorias</a>
       <a href="lineup.html">Lineup</a>
@@ -137,27 +138,28 @@
     <div class="splash splash-1"></div>
     <div class="splash splash-2"></div>
 
-    <img src="mono-neon.png" alt="Mono neón" style="width:180px;height:auto;position:relative;z-index:1;animation:float 4s ease-in-out infinite;margin-bottom:1rem;">
+    <img src="mono-neon.png" alt="Mono neón" id="mono-mascot" style="width:180px;height:auto;position:relative;z-index:1;animation:float 4s ease-in-out infinite;margin-bottom:1rem;cursor:pointer;">
 
     <h1>Notas y<br>Acordes</h1>
     <p class="hero-sub">Concierto Benéfico · Útiles Escolares</p>
 
-    <div class="countdown" id="countdown">
-      <div class="countdown-item">
-        <div class="countdown-num" id="cd-days">--</div>
-        <div class="countdown-label">Días</div>
+    <!-- Flip Countdown -->
+    <div class="flip-countdown" id="countdown">
+      <div class="flip-unit">
+        <div class="flip-card"><div class="flip-card-inner" id="flip-days">--</div></div>
+        <div class="flip-label">Días</div>
       </div>
-      <div class="countdown-item">
-        <div class="countdown-num" id="cd-hours">--</div>
-        <div class="countdown-label">Horas</div>
+      <div class="flip-unit">
+        <div class="flip-card"><div class="flip-card-inner" id="flip-hours">--</div></div>
+        <div class="flip-label">Horas</div>
       </div>
-      <div class="countdown-item">
-        <div class="countdown-num" id="cd-mins">--</div>
-        <div class="countdown-label">Min</div>
+      <div class="flip-unit">
+        <div class="flip-card"><div class="flip-card-inner" id="flip-mins">--</div></div>
+        <div class="flip-label">Min</div>
       </div>
-      <div class="countdown-item">
-        <div class="countdown-num" id="cd-secs">--</div>
-        <div class="countdown-label">Seg</div>
+      <div class="flip-unit">
+        <div class="flip-card"><div class="flip-card-inner" id="flip-secs">--</div></div>
+        <div class="flip-label">Seg</div>
       </div>
     </div>
 
@@ -173,100 +175,181 @@
     </div>
   </header>
 
+  <!-- ===== SHARE FAB ===== -->
+  <div class="share-fab" id="share-fab">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    <div class="share-menu" id="share-menu">
+      <a href="https://wa.me/?text=%C2%A1Ven%20a%20Notas%20y%20Acordes!%20Concierto%20ben%C3%A9fico%20para%20recolectar%20%C3%BAtiles%20escolares.%2030%20de%20enero%2C%20Sabaneta.%20https%3A%2F%2Ffestivalnotasyacordes.vercel.app" target="_blank" style="color:#25D366;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.287 0-4.4-.763-6.097-2.048l-.424-.326-2.634.883.883-2.634-.326-.424A9.935 9.935 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg> WhatsApp
+      </a>
+      <a href="#" id="share-copy" style="color:var(--neon-cyan);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar link
+      </a>
+    </div>
+  </div>
+
+  <!-- Cursor glow -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+
   <!-- ===== FOOTER ===== -->
   <footer>
     <p class="neon-text">Notas y Acordes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></p>
     <p>Hecho con <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--neon-green)" stroke="var(--neon-green)" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> en Sabaneta, Antioquia</p>
     <p>100% sin ánimo de lucro</p>
+    <div style="margin-top:1rem; padding-top:.8rem; border-top:1px solid var(--card-border); display:flex; align-items:center; justify-content:center; gap:.5rem; color:var(--text-muted); font-size:.8rem;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span id="visit-count">...</span> visitas
+    </div>
   </footer>
 
   <script>
+    // ===== HAMBURGER MENU =====
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ===== FLIP COUNTDOWN =====
+    let prevValues = { days: '', hours: '', mins: '', secs: '' };
     function updateCountdown() {
       const target = new Date('2027-01-30T14:00:00-05:00');
       const now = new Date();
       const diff = target - now;
-
       if (diff <= 0) {
         document.getElementById('countdown').innerHTML = '<p style="color:var(--neon-green);font-family:Bebas Neue;font-size:2rem;">¡Hoy es el día!</p>';
         return;
       }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const secs = Math.floor((diff % (1000 * 60)) / 1000);
-
-      document.getElementById('cd-days').textContent = days;
-      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      const d = String(Math.floor(diff / 86400000));
+      const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      const vals = { days: d, hours: h, mins: m, secs: s };
+      Object.keys(vals).forEach(key => {
+        const el = document.getElementById('flip-' + key);
+        if (vals[key] !== prevValues[key]) {
+          el.style.animation = 'none';
+          el.offsetHeight;
+          el.style.animation = 'flip-in 0.5s ease';
+          el.textContent = vals[key];
+        }
+      });
+      prevValues = vals;
     }
-
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Particles
+    // ===== PARTICLES =====
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
     let particles = [];
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
     resize();
     window.addEventListener('resize', resize);
-
     const colors = ['#39ff14','#00e5ff','#ff6b1a','#ff2d7b','#ffe01b'];
     for (let i = 0; i < 50; i++) {
       particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
         r: Math.random() * 2 + 0.5,
-        dx: (Math.random() - 0.5) * 0.4,
-        dy: (Math.random() - 0.5) * 0.4,
+        dx: (Math.random() - 0.5) * 0.4, dy: (Math.random() - 0.5) * 0.4,
         color: colors[Math.floor(Math.random() * colors.length)],
         alpha: Math.random() * 0.4 + 0.1
       });
     }
-
     function drawParticles() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       particles.forEach(p => {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = p.alpha;
-        ctx.fill();
-        ctx.globalAlpha = 1;
-
-        p.x += p.dx;
-        p.y += p.dy;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color; ctx.globalAlpha = p.alpha; ctx.fill(); ctx.globalAlpha = 1;
+        p.x += p.dx; p.y += p.dy;
         if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
       });
-
-      // Draw connecting lines
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
+          const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 120) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = particles[i].color;
-            ctx.globalAlpha = 0.06 * (1 - dist / 120);
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-            ctx.globalAlpha = 1;
+            ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = particles[i].color; ctx.globalAlpha = 0.06 * (1 - dist / 120);
+            ctx.lineWidth = 0.5; ctx.stroke(); ctx.globalAlpha = 1;
           }
         }
       }
       requestAnimationFrame(drawParticles);
     }
     drawParticles();
+
+    // ===== SHARE BUTTON =====
+    const shareFab = document.getElementById('share-fab');
+    const shareMenu = document.getElementById('share-menu');
+    shareFab.addEventListener('click', (e) => {
+      if (e.target.closest('.share-menu')) return;
+      shareMenu.classList.toggle('active');
+    });
+    document.getElementById('share-copy').addEventListener('click', (e) => {
+      e.preventDefault();
+      navigator.clipboard.writeText('https://festivalnotasyacordes.vercel.app').then(() => {
+        e.target.closest('a').innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copiado!';
+        setTimeout(() => shareMenu.classList.remove('active'), 1000);
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!shareFab.contains(e.target)) shareMenu.classList.remove('active');
+    });
+
+    // ===== CURSOR GLOW (desktop only) =====
+    if (window.matchMedia('(pointer: fine)').matches) {
+      const glow = document.getElementById('cursor-glow');
+      glow.style.display = 'block';
+      document.addEventListener('mousemove', (e) => {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+      });
+    }
+
+    // ===== EASTER EGG: MONO =====
+    let monoClicks = 0;
+    const mono = document.getElementById('mono-mascot');
+    mono.addEventListener('click', () => {
+      monoClicks++;
+      mono.style.transition = 'transform 0.3s';
+      if (monoClicks < 5) {
+        mono.style.transform = 'rotate(' + (monoClicks * 15) + 'deg) scale(1.1)';
+        setTimeout(() => mono.style.transform = '', 300);
+      } else {
+        mono.style.transform = 'rotate(360deg) scale(1.5)';
+        mono.style.filter = 'drop-shadow(0 0 30px var(--neon-green)) drop-shadow(0 0 60px var(--neon-pink))';
+        const msg = document.createElement('p');
+        msg.textContent = '🐒 ¡El mono te saluda!';
+        msg.style.cssText = 'color:var(--neon-green);font-family:Bebas Neue;font-size:1.5rem;text-shadow:0 0 20px var(--neon-green);position:relative;z-index:10;margin-top:0.5rem;animation:fade-up 0.5s ease;';
+        mono.parentNode.insertBefore(msg, mono.nextSibling);
+        setTimeout(() => {
+          mono.style.transform = '';
+          mono.style.filter = '';
+          msg.remove();
+          monoClicks = 0;
+        }, 2500);
+      }
+    });
+
+    // ===== VISITOR COUNTER =====
+    (async()=>{
+      const el=document.getElementById('visit-count');
+      try{
+        const r=await fetch('https://api.counterapi.dev/v1/festivalnotasyacordes/visits/up');
+        const d=await r.json();
+        if(d.count) el.textContent=d.count.toLocaleString('es-CO');
+        else el.textContent='—';
+      }catch(e){el.textContent='—';}
+    })();
   </script>
 </body>
 </html>

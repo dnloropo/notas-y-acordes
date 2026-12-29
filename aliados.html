@@ -25,9 +25,11 @@
   <!-- ===== NAV ===== -->
   <nav class="nav">
     <a href="index.html" class="nav-logo"><svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Notas y Acordes</a>
-    <div class="nav-links">
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="nav-links">
       <a href="about.html">Acerca</a>
       <a href="convocatorias.html">Convocatorias</a>
+      <a href="lineup.html">Lineup</a>
       <a href="aliados.html" class="active">Aliados</a>
     </div>
   </nav>
@@ -141,6 +143,16 @@
     <p>100% sin ánimo de lucro</p>
   </footer>
 
+  <!-- Share FAB -->
+  <div class="share-container">
+    <button class="share-fab" id="share-fab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+    <div class="share-menu" id="share-menu">
+      <button onclick="shareWhatsApp()" class="share-option"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--neon-green)" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg> WhatsApp</button>
+      <button onclick="copyLink()" class="share-option share-copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Copiar link</button>
+    </div>
+  </div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+
   <script>
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
@@ -162,6 +174,17 @@
       requestAnimationFrame(draw);
     }
     draw();
+
+    // Hamburger
+    const hamburger=document.getElementById('hamburger'),navLinks=document.getElementById('nav-links');
+    if(hamburger){hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');navLinks.classList.toggle('active');});navLinks.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{hamburger.classList.remove('active');navLinks.classList.remove('active');}));}
+    // Share
+    const shareFab=document.getElementById('share-fab'),shareMenu=document.getElementById('share-menu');
+    if(shareFab){shareFab.addEventListener('click',()=>shareMenu.classList.toggle('active'));document.addEventListener('click',e=>{if(!e.target.closest('.share-container'))shareMenu.classList.remove('active');});}
+    function shareWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent('Notas y Acordes — Festival en Sabaneta\n'+window.location.href),'_blank');}
+    function copyLink(){navigator.clipboard.writeText(window.location.href).then(()=>{const b=document.querySelector('.share-copy');if(b){b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar link',2000);}});}
+    // Cursor glow
+    if(window.matchMedia('(pointer:fine)').matches){const g=document.getElementById('cursor-glow');if(g)document.addEventListener('mousemove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';g.style.opacity='1';});}
   </script>
 </body>
 </html>
