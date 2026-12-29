@@ -1188,6 +1188,13 @@ footer .neon-text {
   font-size: .95rem;
   font-style: italic;
 }
+.band-duration {
+  font-size: .75rem;
+  color: var(--neon-cyan);
+  font-weight: 600;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
 .band-slot:nth-child(even)::before { background: var(--neon-green); }
 .band-slot:nth-child(even) .band-time { color: var(--neon-green); }
 
