@@ -1082,3 +1082,23 @@ footer .neon-text {
   box-shadow: 0 0 20px rgba(57,255,20,.1);
 }
 .lineup-slot-inner { display: flex; flex-direction: column; align-items: center; }
+
+/* WhatsApp footer button */
+.wa-footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1rem;
+  padding: .6rem 1.2rem;
+  background: #25d366;
+  color: #fff;
+  border-radius: 2rem;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .3s, box-shadow .3s;
+}
+.wa-footer-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 16px rgba(37,211,102,.5);
+}
