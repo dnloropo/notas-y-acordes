@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Notas y Acordes 🎶 Concierto Benéfico</title>
+  <title>Notas y Acordes - Concierto Benéfico</title>
   <meta name="description" content="Notas y Acordes — Concierto benéfico para recolectar útiles escolares. 30 de enero de 2027, Sabaneta, Antioquia.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,7 +107,7 @@
 
   <!-- ===== NAV ===== -->
   <nav class="nav">
-    <a href="index.html" class="nav-logo">Notas y Acordes 🎶</a>
+    <a href="index.html" class="nav-logo"><svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Notas y Acordes</a>
     <div class="nav-links">
       <a href="about.html">Acerca</a>
       <a href="convocatorias.html">Convocatorias</a>
@@ -115,12 +115,15 @@
     </div>
   </nav>
 
+  <!-- ===== PARTICLES ===== -->
+  <canvas class="particles-bg" id="particles"></canvas>
+
   <!-- ===== HERO ===== -->
   <header class="hero">
     <div class="splash splash-1"></div>
     <div class="splash splash-2"></div>
 
-    <div class="hero-emoji">🎸</div>
+    <img src="mono-neon.png" alt="Mono neón" style="width:180px;height:auto;position:relative;z-index:1;animation:float 4s ease-in-out infinite;margin-bottom:1rem;">
 
     <h1>Notas y<br>Acordes</h1>
     <p class="hero-sub">Concierto Benéfico · Útiles Escolares</p>
@@ -145,21 +148,21 @@
     </div>
 
     <div class="hero-details">
-      <div class="hero-detail"><span class="icon">🗓️</span> Sábado 30 de enero de 2027</div>
-      <div class="hero-detail"><span class="icon">📍</span> Sabaneta, Antioquia</div>
-      <div class="hero-detail"><span class="icon">🎵</span> Entrada libre</div>
+      <div class="hero-detail"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> Sábado 30 de enero de 2027</div>
+      <div class="hero-detail"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--neon-pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span> Sabaneta, Antioquia</div>
+      <div class="hero-detail"><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span> Entrada libre</div>
     </div>
 
     <div class="hero-cta">
-      <a href="convocatorias.html" class="btn btn-green">📋 Inscribite</a>
+      <a href="convocatorias.html" class="btn btn-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> Inscribite</a>
       <a href="about.html" class="btn btn-cyan">Conocé más</a>
     </div>
   </header>
 
   <!-- ===== FOOTER ===== -->
   <footer>
-    <p class="neon-text">Notas y Acordes 🎶</p>
-    <p>Hecho con 💚 en Sabaneta, Antioquia</p>
+    <p class="neon-text">Notas y Acordes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></p>
+    <p>Hecho con <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--neon-green)" stroke="var(--neon-green)" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> en Sabaneta, Antioquia</p>
     <p>100% sin ánimo de lucro</p>
   </footer>
 
@@ -170,7 +173,7 @@
       const diff = target - now;
 
       if (diff <= 0) {
-        document.getElementById('countdown').innerHTML = '<p style="color:var(--neon-green);font-family:Bebas Neue;font-size:2rem;">¡Hoy es el día! 🎶</p>';
+        document.getElementById('countdown').innerHTML = '<p style="color:var(--neon-green);font-family:Bebas Neue;font-size:2rem;">¡Hoy es el día!</p>';
         return;
       }
 
@@ -187,6 +190,69 @@
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
+
+    // Particles
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const colors = ['#39ff14','#00e5ff','#ff6b1a','#ff2d7b','#ffe01b'];
+    for (let i = 0; i < 50; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.5,
+        dx: (Math.random() - 0.5) * 0.4,
+        dy: (Math.random() - 0.5) * 0.4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: Math.random() * 0.4 + 0.1
+      });
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      });
+
+      // Draw connecting lines
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = particles[i].color;
+            ctx.globalAlpha = 0.06 * (1 - dist / 120);
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+        }
+      }
+      requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
   </script>
 </body>
 </html>

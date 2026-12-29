@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Convocatorias — Notas y Acordes 🎶</title>
+  <title>Convocatorias — Notas y Acordes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 
   <!-- ===== NAV ===== -->
   <nav class="nav">
-    <a href="index.html" class="nav-logo">Notas y Acordes 🎶</a>
+    <a href="index.html" class="nav-logo"><svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Notas y Acordes</a>
     <div class="nav-links">
       <a href="about.html">Acerca</a>
       <a href="convocatorias.html" class="active">Convocatorias</a>
@@ -21,20 +21,26 @@
     </div>
   </nav>
 
+  <!-- ===== PARTICLES ===== -->
+  <canvas class="particles-bg" id="particles"></canvas>
+
   <!-- ===== CONTENT ===== -->
-  <main class="page-content">
-    <h2 class="section-title glow-orange">Convocatorias Abiertas</h2>
-    <p class="section-desc">
+  <main class="page-content" style="position:relative;z-index:1;">
+    <div style="text-align:center;">
+      <span class="badge badge-orange"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Cierran el 8 de enero</span>
+    </div>
+    <h2 class="section-title glow-orange" style="text-align:center;">Convocatorias Abiertas</h2>
+    <p class="section-desc" style="margin-left:auto;margin-right:auto;text-align:center;">
       ¿Querés participar? Las inscripciones están abiertas hasta el <strong style="color:var(--neon-cyan);">8 de enero de 2027</strong>. ¡Animate!
     </p>
 
-    <div class="mascot-section" style="margin-top:0;margin-bottom:2rem;">
-      <img src="mono-neon.png" alt="Mono neón — mascota de Notas y Acordes" style="max-width:200px;">
+    <div class="mascot-section reveal" style="margin-top:0;margin-bottom:2rem;">
+      <img src="mono-neon.png" alt="Mono neón — mascota de Notas y Acordes" style="max-width:200px;animation:float 4s ease-in-out infinite;">
     </div>
 
     <div class="conv-cards">
       <div class="conv-card bandas">
-        <div class="card-emoji">🎸</div>
+        <div class="card-emoji"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--neon-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m20 4-7 7"/><path d="M15 7.5 17.5 5 21 2l-1 3 2.5 3.5-3.5-1L17 9.5"/><circle cx="9.5" cy="14.5" r="5.5"/><circle cx="9.5" cy="14.5" r="2"/></svg></div>
         <h3>Bandas y Solistas</h3>
         <p>Si tenés una banda o sos solista, esta es tu oportunidad de subir a la tarima en Sabaneta.</p>
         <ul>
@@ -43,11 +49,11 @@
           <li>Link de Spotify, YouTube o reproductor</li>
           <li>Link de Instagram o red social</li>
         </ul>
-        <a href="https://forms.gle/GhJDbp2aTfZDuvjA7" target="_blank" class="btn btn-green">🎤 Inscribir banda</a>
+        <a href="https://forms.gle/GhJDbp2aTfZDuvjA7" target="_blank" class="btn btn-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg> Inscribir banda</a>
       </div>
 
       <div class="conv-card emprendimientos">
-        <div class="card-emoji">🚀</div>
+        <div class="card-emoji"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--neon-orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6-6 6 6"/><path d="M12 3v14"/><path d="M4 21h16"/></svg></div>
         <h3>Emprendimientos</h3>
         <p>Mostrá tus productos, conectá con nuevas personas y hacé parte de un espacio que impulsa el talento local.</p>
         <ul>
@@ -56,17 +62,39 @@
           <li>Número de celular</li>
           <li>Link de Instagram o red social</li>
         </ul>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLScNPROaPQR2ucfzueCuYC0XDeI6-vjDfZG85hnKRmTmNJhypA/viewform" target="_blank" class="btn btn-orange">🛍️ Inscribir emprendimiento</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScNPROaPQR2ucfzueCuYC0XDeI6-vjDfZG85hnKRmTmNJhypA/viewform" target="_blank" class="btn btn-orange"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Inscribir emprendimiento</a>
       </div>
     </div>
   </main>
 
   <!-- ===== FOOTER ===== -->
   <footer>
-    <p class="neon-text">Notas y Acordes 🎶</p>
-    <p>Hecho con 💚 en Sabaneta, Antioquia</p>
+    <p class="neon-text">Notas y Acordes <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--neon-green)" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></p>
+    <p>Hecho con <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--neon-green)" stroke="var(--neon-green)" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> en Sabaneta, Antioquia</p>
     <p>100% sin ánimo de lucro</p>
   </footer>
 
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize(); window.addEventListener('resize', resize);
+    const colors = ['#39ff14','#00e5ff','#ff6b1a','#ff2d7b'];
+    for (let i = 0; i < 35; i++) {
+      particles.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, r: Math.random()*1.5+0.5, dx: (Math.random()-0.5)*0.3, dy: (Math.random()-0.5)*0.3, color: colors[Math.floor(Math.random()*colors.length)], alpha: Math.random()*0.3+0.1 });
+    }
+    function draw() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p => { ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=p.color; ctx.globalAlpha=p.alpha; ctx.fill(); ctx.globalAlpha=1; p.x+=p.dx; p.y+=p.dy; if(p.x<0||p.x>canvas.width)p.dx*=-1; if(p.y<0||p.y>canvas.height)p.dy*=-1; });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
 </body>
 </html>
