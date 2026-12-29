@@ -707,4 +707,38 @@ footer .neon-text {
   .hero-cta { flex-direction: column; align-items: center; }
   .sponsor-grid-uniform { grid-template-columns: repeat(2, 1fr); }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .lineup-grid { grid-template-columns: repeat(2, 1fr); }
+  .timeline-item { flex-direction: column; align-items: flex-start; }
+  .timeline-time { min-width: auto; margin-bottom: .3rem; }
 }
+
+/* ===== TIMELINE ===== */
+.timeline { max-width: 600px; margin: 0 auto; text-align: left; }
+.timeline-item {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1.2rem 0; border-bottom: 1px solid var(--card-border);
+}
+.timeline-item:last-child { border-bottom: none; }
+.timeline-time {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem;
+  color: var(--neon-green); min-width: 100px; white-space: nowrap;
+}
+.timeline-content { flex: 1; }
+.timeline-title { font-weight: 600; color: var(--text); margin-bottom: .2rem; }
+.timeline-desc { font-size: .85rem; color: var(--text-muted); }
+
+/* ===== LINEUP GRID ===== */
+.lineup-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem; max-width: 700px; margin: 0 auto;
+}
+.lineup-slot {
+  background: var(--card-bg); border: 1px dashed var(--card-border);
+  border-radius: 12px; padding: 2rem 1rem; text-align: center;
+  transition: border-color .3s, box-shadow .3s;
+}
+.lineup-slot:hover {
+  border-color: var(--neon-green);
+  box-shadow: 0 0 20px rgba(57,255,20,.1);
+}
+.lineup-slot-inner { display: flex; flex-direction: column; align-items: center; }
