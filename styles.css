@@ -548,6 +548,32 @@ footer .neon-text {
   box-shadow: 0 8px 30px rgba(255,45,123,0.15);
 }
 
+/* Animated logos */
+.sponsor-item img {
+  animation: logo-float 3s ease-in-out infinite;
+  transition: transform 0.3s, filter 0.3s;
+}
+.sponsor-item:nth-child(2) img { animation-delay: -0.5s; }
+.sponsor-item:nth-child(3) img { animation-delay: -1s; }
+.sponsor-item:nth-child(4) img { animation-delay: -1.5s; }
+.sponsor-item:nth-child(5) img { animation-delay: -2s; }
+.sponsor-item:hover img {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 12px rgba(57,255,20,0.5));
+}
+.sponsor-item .icon-circle {
+  animation: logo-float 3s ease-in-out infinite;
+  transition: transform 0.3s, filter 0.3s;
+}
+.sponsor-item:hover .icon-circle {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 10px rgba(0,229,255,0.5));
+}
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
 /* ========== CONV CARD ENHANCED ========== */
 .conv-card {
   overflow: hidden;
